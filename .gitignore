@@ -1,0 +1,7 @@
+.vs/
+*.slnx
+*.sln
+*.suo
+*.user
+Thumbs.db
+desktop.ini
