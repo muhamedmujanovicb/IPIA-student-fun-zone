@@ -1,34 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bs">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/whiteboard.css">
-
-  <title>Interaktivni Whiteboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whiteboard - Kursevi IPI</title>
+    <link rel="stylesheet" href="css/izgled.css" type="text/css" />
+    <link rel="stylesheet" href="css/whiteboard.css" type="text/css" />
+    <link rel="icon" href="favicon.ico" />
 </head>
 <body>
-  <h1>🖊️ Interaktivni Whiteboard</h1>
+    <header>
+        <a href="index.html">
+            <img src="slike/logo-ipi.png" alt="Kursevi IPI">
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">O kursevima</a></li>
+                <li><a href="popis.html">Popis kurseva</a></li>
+                <li><a href="raspored.html">Raspored kurseva</a></li>
+                <li class="padajuci">
+                    <a href="StudentFunZone.html" class="aktivna">Student Fun Zone &#9662;</a>
+                    <ul class="podmeni">
+                        <li><a href="bingo.html">Bingo</a></li>
+                        <li><a href="kviz.html">Kviz</a></li>
+                        <li><a href="kanban.html">Kanban ploča</a></li>
+                        <li><a href="visionboard.html">Vision Board</a></li>
+                        <li><a href="whiteboard.html" class="aktivna">Whiteboard</a></li>
+                        <li><a href="akvarijum.html">Akvarijum</a></li>
+                    </ul>
+                </li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+    <article class="whiteboard">
+        <h2>Interaktivni Whiteboard</h2>
 
-  <!-- Toolbar for controls -->
-  <div class="toolbar">
-    <label for="colorPicker">Boja:</label>
-    <input type="color" id="colorPicker" value="#000000">
+        <div class="alatna-traka">
+            <label for="colorPicker">Boja:</label>
+            <input type="color" id="colorPicker" value="#000000">
 
-    <label for="brushSize">Četka:</label>
-    <input type="range" id="brushSize" min="1" max="20" value="3">
+            <label for="brushSize">Četka:</label>
+            <input type="range" id="brushSize" min="1" max="20" value="3">
 
-    <button id="eraserBtn">Briši</button>
-    <button id="clearBtn">Čista ploča</button>
-    <button id="saveBtn">Snimi</button>
-  </div>
+            <button id="eraserBtn" class="sporedno">Briši</button>
+            <button id="clearBtn" class="sporedno">Čista ploča</button>
+            <button id="saveBtn">Snimi</button>
+        </div>
 
-  <!-- Drawing area -->
-  <canvas id="board" width="900" height="500"></canvas>
-
-  <footer>
-    Web programiranje 2025 © Internacionalna poslovno-informaciona akademija Tuzla
-  </footer>
-  <script src="js/whiteboard.js"></script>
+        <canvas id="board" width="900" height="500"></canvas>
+    </article>
+    <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+    <script src="js/whiteboard.js"></script>
 </body>
 </html>
