@@ -209,36 +209,76 @@ iframe {
     margin-top: 20px;
 }
 
-fieldset {
-    width: 50%;
-    margin-bottom: 15px;
-    background-color: var(--pozadina);
-    border: 1px solid var(--okvir);
-    border-radius: var(--zaobljenje);
+.kontakt-forma {
+    clear: both;
+    max-width: 720px;
+    padding-top: 10px;
 }
 
-    fieldset legend {
+    .kontakt-forma fieldset {
+        margin: 0 0 15px;
+        padding: 15px 20px;
+        background-color: var(--pozadina);
+        border: 1px solid var(--okvir);
+        border-radius: var(--zaobljenje);
+    }
+
+    .kontakt-forma legend {
+        padding: 0 6px;
         color: var(--crvena);
         font-weight: 600;
     }
 
-label {
-    display: inline-block;
-    width: 30%;
-}
+    .kontakt-forma label {
+        display: inline-block;
+        width: 30%;
+        padding-top: 7px;
+        vertical-align: top;
+    }
 
-input[type=radio] + label, input[type=checkbox] + label {
-    width: auto;
-}
+    .kontakt-forma input[type=text],
+    .kontakt-forma input[type=email],
+    .kontakt-forma input[type=tel],
+    .kontakt-forma select,
+    .kontakt-forma textarea {
+        box-sizing: border-box;
+        width: 65%;
+        margin-bottom: 10px;
+        padding: 8px 10px;
+        font-family: var(--font);
+        font-size: 14px;
+        color: var(--tekst);
+        background-color: var(--bijela);
+        border: 1px solid var(--okvir);
+        border-radius: 6px;
+    }
 
-select, input[type=text], input[type=email], textarea {
-    box-sizing: border-box;
-    width: 60%;
-    margin-bottom: 5px;
-}
+        .kontakt-forma input:focus,
+        .kontakt-forma select:focus,
+        .kontakt-forma textarea:focus {
+            outline: none;
+            border-color: var(--crvena);
+            box-shadow: 0 0 0 3px var(--crvena-svijetla);
+        }
 
-input[type=checkbox] {
-    margin-left: 30%;
+    .kontakt-forma textarea {
+        resize: vertical;
+    }
+
+    .kontakt-forma input[type=checkbox] {
+        margin: 10px 8px 0 30%;
+        vertical-align: top;
+    }
+
+        .kontakt-forma input[type=checkbox] + label {
+            width: 60%;
+            padding-top: 5px;
+            font-size: 13px;
+        }
+
+#formaPoruka.uspjeh {
+    color: #2a9d8f;
+    font-weight: 600;
 }
 
 button {

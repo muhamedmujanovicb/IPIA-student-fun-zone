@@ -6,8 +6,8 @@
 		 <link rel="stylesheet" href="css/izgled.css" type="text/css" />
         <link rel="icon" href="favicon.ico" />
     </head>
-    <body>
-        <header>
+	<body>
+		<header>
 			<a href="index.html">
 				<img src="slike/logo-ipi.png" alt="Kursevi IPI">
 			</a>
@@ -32,17 +32,78 @@
 			</nav>
 		</header>
 		<article>
-			<h2>Kontakt</h2>      
+			<h2>Kontakt</h2>
 			<img src="slike/srce.jpg" alt="Srce">
 			<p>Do IPI-ja se može doći javnim gradskim prevozom ili taksijem.</p>
 			<p>Naša adresa je:</p>
-			<p>Sveučilišni računski centar<br>
+			<p>
+				Sveučilišni računski centar<br>
 				Kulina bana br. 2 (Skver)<br>
 				Tuzla<br>
 				75000<br>
 				Bosna i Hercegovina<br>
-				<a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a></p>
-        </article>
-        <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
-    </body>
+				<a href="mailto:info@ipi-akademija.ba">info@ipi-akademija.ba</a>
+			</p>
+
+			<form id="kontaktForma" class="kontakt-forma">
+				<h3>Pišite nam</h3>
+				<p>Imate pitanje o kursevima? Popunite formu i javit ćemo vam se u najkraćem roku.</p>
+
+				<fieldset>
+					<legend>Vaši podaci</legend>
+
+					<label for="ime">Ime i prezime *</label>
+					<input type="text" id="ime" name="ime" required>
+
+					<label for="email">E-mail *</label>
+					<input type="email" id="email" name="email" placeholder="ime@primjer.com" required>
+
+					<label for="telefon">Telefon</label>
+					<input type="tel" id="telefon" name="telefon" placeholder="061 234 567">
+				</fieldset>
+
+				<fieldset>
+					<legend>Vaša poruka</legend>
+
+					<label for="tema">Tema</label>
+					<select id="tema" name="tema">
+						<option>Upis na kurs</option>
+						<option>Raspored kurseva</option>
+						<option>Cijene i popusti</option>
+						<option>Ostalo</option>
+					</select>
+
+					<label for="kurs">Kurs</label>
+					<select id="kurs" name="kurs">
+						<option value="">-- Odaberite kurs --</option>
+						<optgroup label="Web Programiranje">
+							<option>Osnove HTML</option>
+							<option>Osnove CSS</option>
+							<option>Osnove JavaScript</option>
+							<option>Osnove React</option>
+						</optgroup>
+						<optgroup label="Uvod u Analizu Podataka">
+							<option>Osnove Python</option>
+							<option>Python Pandas</option>
+							<option>Python Graphs</option>
+						</optgroup>
+					</select>
+
+					<label for="poruka">Poruka *</label>
+					<textarea id="poruka" name="poruka" rows="6" required></textarea>
+
+					<input type="checkbox" id="saglasnost" name="saglasnost" required>
+					<label for="saglasnost">Slažem se da IPI koristi moje podatke kako bi mi odgovorio. *</label>
+				</fieldset>
+
+				<div class="alatna-traka">
+					<button type="submit">Pošalji poruku</button>
+					<button type="reset" class="sporedno">Očisti</button>
+				</div>
+				<p id="formaPoruka"></p>
+			</form>
+		</article>
+		<footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+		<script src="js/kontakt.js"></script>
+	</body>
 </html>
