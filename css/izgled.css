@@ -125,7 +125,8 @@ nav {
         border-left: 3px solid transparent;
     }
 
-        nav .podmeni a:hover {
+        nav .podmeni a:hover,
+        nav .podmeni a.aktivna { /*u dropdown meni fun zone stranica ima crvenu lijevu liniju kao na hover*/
             border-left-color: var(--crvena);
         }
 
@@ -253,4 +254,21 @@ button {
 
     button:hover {
         background-color: var(--crvena-tamna);
+    }
+
+.alatna-traka { /*izgled za dugmad*/
+    display: flex; /*poravna dugmad sa poljima*/
+    flex-wrap: wrap; /*prelazi u novi red na manjim ekranima*/
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 20px;
+}
+
+.sporedno { /*boja za manje bitne tipke, da se razlikuje*/
+    background-color: var(--okvir);
+    color: var(--tekst);
+}
+
+    .sporedno:hover {
+        background-color: #cfd5e0;
     }
