@@ -1,72 +1,55 @@
-body {
-    font-family: Arial, sans-serif;
-    background: #f2f2f2;
-    margin: 0;
-    padding: 20px;
-    text-align: center;
-}
-
-.buttons {
-    margin-bottom: 20px;
-}
-
-button:hover {
-    background: #217dbb;
-}
-
-button {
-    padding: 10px 20px;
-    margin: 5px;
-    border: none;
-    background: #3498db;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.board {
+.kanban .board {
     display: flex;
-    justify-content: space-around;
-    margin-top: 20px;
+    gap: 20px;
 }
 
-.column {
-    background: #ffffff;
-    width: 30%;
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 0 0 8px rgba(0,0,0,0.2);
+.kanban .column {
+    flex: 1;
+    padding: 15px;
+    background-color: var(--pozadina);
+    border-top: 4px solid var(--tamnoplava);
+    border-radius: var(--zaobljenje);
 }
 
-.column h2 {
-    margin-top: 0;
+    .kanban .column[data-status="progress"] { /*atribut selektor koji bira kolonu po data-status vrijednosti, da svaka kolona ima top-border boju*/
+        border-top-color: var(--crvena);
+    }
+
+    .kanban .column[data-status="done"] {
+        border-top-color: #2a9d8f;
+    }
+
+    .kanban .column h2 {
+        margin: 0 0 10px;
+        font-size: 17px;
+        border-bottom: none;
+    }
+
+.kanban .taskList {
+    min-height: 250px;
 }
 
-.task {
+.kanban .task {
     background: #fff7a8;
     padding: 10px;
     margin: 10px 0;
     border-radius: 8px;
+    box-shadow: var(--sjena);
     cursor: grab;
     user-select: none;
-    font-weight: bold;
+    font-weight: 500;
 }
 
-.task:active {
-    cursor: grabbing;
-}
+    .kanban .task:active {
+        cursor: grabbing;
+    }
 
-.dragging {
+.kanban .dragging {
     opacity: 0.5;
     transform: scale(1.05);
 }
 
-.taskList {
-    min-height: 200px;
-}
-
-/* Modal background */
-.modal {
+.kanban .modal {
     display: none;
     position: fixed;
     z-index: 1000;
@@ -74,60 +57,35 @@ button {
     top: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.5);
+    background: rgba(29, 43, 69, 0.6);
 }
 
-/* Modal box */
-.modal-content {
-    background: #ffffff;
-    width: 300px;
+.kanban .modal-content {
+    background: var(--bijela);
+    width: 320px;
     margin: 15% auto;
     padding: 20px;
-    border-radius: 12px;
+    border-radius: var(--zaobljenje);
     text-align: center;
-    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    box-shadow: var(--sjena);
 }
 
-.modal-content h3 {
-    margin-top: 0;
-}
+    .kanban .modal-content h3 {
+        margin-top: 0;
+    }
 
-.modal-content input {
-    width: 90%;
-    padding: 10px;
-    margin-top: 10px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-}
+    .kanban .modal-content input {
+        width: 90%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 6px;
+        border: 1px solid var(--okvir);
+        font-family: var(--font);
+    }
 
-/* Buttons */
-.modal-buttons {
+.kanban .modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
     margin-top: 20px;
-}
-
-.modal-buttons button {
-    padding: 8px 15px;
-    margin: 0 10px;
-    border: none;
-    background: #3498db;
-    color: white;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.modal-buttons button:hover {
-    background: #217dbb;
-}
-
-#clearModal .modal-content p {
-    margin-top: 10px;
-    color: #555;
-}
-
-#clearModal .modal-buttons button:first-child {
-    background: #e74c3c;
-}
-
-#clearModal .modal-buttons button:first-child:hover {
-    background: #c0392b;
 }
