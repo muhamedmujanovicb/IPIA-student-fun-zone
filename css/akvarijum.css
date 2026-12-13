@@ -57,9 +57,34 @@
     z-index: 2; /*kontrolise sta je naprijed*/
     font-size: 48px;
     line-height: 1;
+    cursor: grab; /*cursor preko elemenata*/
+    touch-action: none; /*da se na telefonu ne skrola kad se vuce riba*/
 }
 
     .element.dekoracija {
         z-index: 1;
         font-size: 56px;
+    }
+
+    .element.vuce { /*kad se element dragga*/
+        cursor: grabbing;
+        z-index: 10; /*prebaci element naprijed ispred svih*/
+    }
+
+    .element .obrisi {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 22px;
+        height: 22px;
+        padding: 0;
+        font-size: 12px;
+        line-height: 22px;
+        border-radius: 50%;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    .element:hover .obrisi {
+        opacity: 1;
     }

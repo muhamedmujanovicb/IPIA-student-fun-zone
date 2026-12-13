@@ -40,16 +40,66 @@ function nacrtajElement(element) { //crta element
 
     const div = document.createElement("div"); //napravi element, dekoraciju ili ribu, kao div
     div.className = "element " + podaci.vrsta;
-    div.dataset.id = element.id;
+    div.dataset.id = element.id; //pohranjuje id na html elementu
     div.title = podaci.naziv;
     div.textContent = podaci.emoji;
     div.style.left = element.x + "%";
     div.style.top = element.y + "%";
 
-    akvarij.appendChild(div); //doda ga kao child u akvarij
+    const obrisi = document.createElement("button");
+    obrisi.className = "obrisi";
+    obrisi.textContent = "❌";
+    obrisi.title = "Obriši";
+    obrisi.addEventListener("pointerdown", e => e.stopPropagation()); //da prekine event na dugmetu da ne dodje do ribe, jer bi vuklo onda ribu a ne kliknulo x
+    obrisi.addEventListener("click", () => obrisiElement(element.id, div));
+    div.appendChild(obrisi);
+
+    omoguciPomjeranje(div, element);
+    akvarij.appendChild(div);
 }
 
 document.querySelectorAll(".dodaj").forEach(dugme => {
     dugme.addEventListener("click", () => dodajElement(dugme.dataset.tip)); //svkom dugmetu na paleti dodaje eventlistner da koji poziva dodajelement
     //olaksava dodavanje iz memorije jer ima crtanje zasebno
 });
+
+//Brisanje elementa
+function obrisiElement(id, div) {
+    elementi = elementi.filter(el => el.id !== id); //pravi novu listu sa svim elementima osim onog sa ovim ID-jem i tako ga obrise
+    div.remove(); //brise ga sa ekrana
+}
+
+//Pomjeranje elementa
+function omoguciPomjeranje(div, element) {
+    div.addEventListener("pointerdown", e => {e.preventDefault(); //prekine browser u pokretanju svog draga emojia
+        div.setPointerCapture(e.pointerId); //popravlja problem sa trzanjem da riba ne pobjegne pri dragganju
+        div.classList.add("vuce"); //ukljucuje dragging style
+
+        const okvir = akvarij.getBoundingClientRect(); //da top left corner ribe ne bjezi prema kursoru, popravlja offset
+        const pocetak = div.getBoundingClientRect();
+        const pomakX = e.clientX - pocetak.left;
+        const pomakY = e.clientY - pocetak.top;
+
+        function pomjeri(e) {
+            let x = e.clientX - okvir.left - akvarij.clientLeft - pomakX;
+            let y = e.clientY - okvir.top - akvarij.clientTop - pomakY;
+            //da riba ne bjezi iz okvira akvarijuma
+            x = Math.max(0, Math.min(x, akvarij.clientWidth - div.offsetWidth));
+            y = Math.max(0, Math.min(y, akvarij.clientHeight - div.offsetHeight));
+
+            element.x = x / akvarij.clientWidth * 100; //konvertuje pixele u postotke
+            element.y = y / akvarij.clientHeight * 100;
+            div.style.left = element.x + "%";
+            div.style.top = element.y + "%";
+        }
+
+        function pusti() { //brise dragging style i oba listenera tako da riba ne prati mis
+            div.classList.remove("vuce");
+            div.removeEventListener("pointermove", pomjeri);
+            div.removeEventListener("pointerup", pusti);
+        }
+
+        div.addEventListener("pointermove", pomjeri);
+        div.addEventListener("pointerup", pusti);
+    });
+}
