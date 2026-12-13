@@ -45,12 +45,16 @@
 
             <button id="eraserBtn" class="sporedno">Briši</button>
             <button id="clearBtn" class="sporedno">Čista ploča</button>
-            <button id="saveBtn">Snimi</button>
+            <button id="saveBtn">Snimi kao PNG</button>
+            <button id="pdfBtn" data-element="board" data-naziv="Whiteboard">Snimi kao PDF</button>
+            <button id="mailBtn" data-naziv="Whiteboard">Pošalji mailom</button>
         </div>
 
         <canvas id="board" width="900" height="500"></canvas>
     </article>
     <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+    <script src="js/lib/html2pdf.bundle.min.js"></script>
     <script src="js/whiteboard.js"></script>
+    <script src="js/zajednicko.js"></script>
 </body>
 </html>
