@@ -1,9 +1,9 @@
-.kanban .board {
+ .board {
     display: flex;
     gap: 20px;
 }
 
-.kanban .column {
+ .column {
     flex: 1;
     padding: 15px;
     background-color: var(--pozadina);
@@ -11,25 +11,25 @@
     border-radius: var(--zaobljenje);
 }
 
-    .kanban .column[data-status="progress"] { /*atribut selektor koji bira kolonu po data-status vrijednosti, da svaka kolona ima top-border boju*/
+     .column[data-status="progress"] { /*atribut selektor koji bira kolonu po data-status vrijednosti, da svaka kolona ima top-border boju*/
         border-top-color: var(--crvena);
     }
 
-    .kanban .column[data-status="done"] {
+     .column[data-status="done"] {
         border-top-color: #2a9d8f;
     }
 
-    .kanban .column h2 {
+     .column h2 {
         margin: 0 0 10px;
         font-size: 17px;
         border-bottom: none;
     }
 
-.kanban .taskList {
+ .taskList {
     min-height: 250px;
 }
 
-.kanban .task {
+ .task {
     background: #fff7a8;
     padding: 10px;
     margin: 10px 0;
@@ -40,52 +40,11 @@
     font-weight: 500;
 }
 
-    .kanban .task:active {
+     .task:active {
         cursor: grabbing;
     }
 
-.kanban .dragging {
+ .dragging {
     opacity: 0.5;
     transform: scale(1.05);
-}
-
-.kanban .modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(29, 43, 69, 0.6);
-}
-
-.kanban .modal-content {
-    background: var(--bijela);
-    width: 320px;
-    margin: 15% auto;
-    padding: 20px;
-    border-radius: var(--zaobljenje);
-    text-align: center;
-    box-shadow: var(--sjena);
-}
-
-    .kanban .modal-content h3 {
-        margin-top: 0;
-    }
-
-    .kanban .modal-content input {
-        width: 90%;
-        padding: 10px;
-        margin-top: 10px;
-        border-radius: 6px;
-        border: 1px solid var(--okvir);
-        font-family: var(--font);
-    }
-
-.kanban .modal-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
 }

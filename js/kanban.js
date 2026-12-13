@@ -79,7 +79,7 @@ window.addEventListener("click", e => {
 
 // Snimi plocu kao PNG
 document.getElementById("saveBoardBtn").addEventListener("click", () => {
-    html2canvas(document.body).then(canvas => {
+    html2canvas(document.getElementById("kanbanPloca")).then(canvas => { //promjenjeno jer je dodan id kanbanPloca u kanban
         const link = document.createElement("a");
         link.download = "kanban_board.png";
         link.href = canvas.toDataURL();
@@ -87,13 +87,25 @@ document.getElementById("saveBoardBtn").addEventListener("click", () => {
     });
 });
 
-// Ucitaj html2canvas dynamically
-const script = document.createElement("script");
-script.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
-document.body.appendChild(script);
-
 window.addEventListener("click", e => {
     if (e.target === modal) {
         modal.style.display = "none";
     }
 });
+
+// Sadrzaj ploce za posalji mailom
+function sadrzajZaMail() {
+    let tekst = "";
+    document.querySelectorAll(".column").forEach(column => {
+        const naslov = column.querySelector("h2").textContent;
+        const zadaci = column.querySelectorAll(".task");
+        tekst += naslov + ":\n";
+        if (zadaci.length === 0) {
+            tekst += "  (nema zadataka)\n";
+        }
+        zadaci.forEach(task => {
+            tekst += "  - " + task.textContent + "\n";
+        });
+    });
+    return tekst;
+}

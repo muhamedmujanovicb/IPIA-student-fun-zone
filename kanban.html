@@ -38,7 +38,9 @@
 
         <div class="alatna-traka">
             <button id="addTaskBtn">Dodaj zadatak</button>
-            <button id="saveBoardBtn">Snimi</button>
+            <button id="saveBoardBtn">Snimi kao PNG</button>
+            <button id="pdfBtn" data-element="kanbanPloca" data-naziv="Kanban ploča">Snimi kao PDF</button>
+            <button id="mailBtn" data-naziv="Kanban ploča">Pošalji mailom</button>
             <button id="clearBoardBtn" class="sporedno">Očisti ploču</button>
         </div>
 
@@ -64,7 +66,7 @@
             </div>
         </div>
 
-        <div class="board">
+        <div class="board" id="kanbanPloca">
             <div class="column" data-status="todo">
                 <h2>To Do</h2>
                 <div class="taskList"></div>
@@ -82,6 +84,9 @@
         </div>
     </article>
     <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+    <script src="js/lib/html2canvas.min.js"></script> <!--biblioteke prvo pa onda skripte ispod-->
+    <script src="js/lib/html2pdf.bundle.min.js"></script>
     <script src="js/kanban.js"></script>
+    <script src="js/zajednicko.js"></script>
 </body>
 </html>
