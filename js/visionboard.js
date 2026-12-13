@@ -2,6 +2,60 @@
 
 // Odaberi glavni element
 const board = document.getElementById("board");
+
+// ======= Tekstura pluta nacrtana u canvasu =======
+function napraviPlutoTeksturu() {
+    const platno = document.createElement("canvas"); //koristi se u memoriji za crtanje
+    platno.width = 200;
+    platno.height = 200;
+    const ctx = platno.getContext("2d"); //pen za crtanje
+
+    ctx.fillStyle = "#b5835a";
+    ctx.fillRect(0, 0, platno.width, platno.height); //sam crta cork
+
+    const nijanse = ["#8a5a33", "#9c6a3f", "#c99a6b", "#d9b083", "#7a4d2a"];
+
+    for (let i = 0; i < 2500; i++) {
+        ctx.fillStyle = nijanse[Math.floor(Math.random() * nijanse.length)];
+        ctx.globalAlpha = 0.25 + Math.random() * 0.5;
+        ctx.beginPath();
+        ctx.arc(Math.random() * 200, Math.random() * 200, 0.5 + Math.random() * 2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    board.style.backgroundImage = `url(${platno.toDataURL()})`;
+}
+
+napraviPlutoTeksturu();
+
+// ======= Znacke (slike) nacrtane u canvasu =======
+function nacrtajZnacku(tekst, boja, bojaTeksta) {
+    const platno = document.createElement("canvas");
+    platno.width = 240;
+    platno.height = 240;
+    const ctx = platno.getContext("2d");
+
+    ctx.fillStyle = boja;
+    ctx.beginPath();
+    ctx.roundRect(30, 30, 180, 180, 28);
+    ctx.fill();
+
+    ctx.fillStyle = bojaTeksta;
+    ctx.font = "bold 52px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(tekst, 120, 122, 170);
+
+    return platno.toDataURL();
+}
+
+const sampleImages = [
+    nacrtajZnacku("HTML5", "#e44d26", "#ffffff"),
+    nacrtajZnacku("CSS3", "#264de4", "#ffffff"),
+    nacrtajZnacku("JS", "#f0db4f", "#1d2b45"),
+    nacrtajZnacku("WP", "#2a9d8f", "#ffffff")
+];
+
 const addNoteBtn = document.getElementById("addNoteBtn");
 const addImageBtn = document.getElementById("addImageBtn");
 const addQuoteBtn = document.getElementById("addQuoteBtn");
@@ -10,14 +64,6 @@ const clearBtn = document.getElementById("clearBtn");
 
 // Boje za ljepljive bilješke
 const colors = ["color1", "color2", "color3", "color4", "color5", "color6"];
-
-// Primjeri slika i citata
-const sampleImages = [
-  "slike/slika1.png",
-  "slike/slika2.png",
-  "slike/slika3.png",
-  "slike/slika4.png"
-];
 
 const sampleQuotes = [
   "“Svaka dovoljno napredna tehnologija jednaka je magiji.” –Arthur C. Clarke ",
