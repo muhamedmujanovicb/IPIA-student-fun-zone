@@ -312,3 +312,52 @@ button {
     .sporedno:hover {
         background-color: #cfd5e0;
     }
+
+.modal { /*kanban modal pravila prebacena ovdje bez prefiksa da bi radili na svakoj stranici*/
+    display: none;
+    position: fixed; /*da crni overlay pokrije cijeli prozor*/
+    z-index: 1000; /*iznad sticky headera*/
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(29, 43, 69, 0.6);
+}
+
+.modal-content {
+    background: var(--bijela);
+    width: 320px;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: var(--zaobljenje);
+    text-align: center;
+    box-shadow: var(--sjena);
+}
+
+    .modal-content h3 {
+        margin-top: 0;
+    }
+
+    .modal-content input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 6px;
+        border: 1px solid var(--okvir);
+        font-family: var(--font);
+    }
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.greska { /*crvena error linija ispod email*/
+    min-height: 1em; /*da popup ne iskace kad se pojavi error*/
+    margin: 6px 0 0;
+    color: var(--crvena);
+    font-size: 13px;
+}
