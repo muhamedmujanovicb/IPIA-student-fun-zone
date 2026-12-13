@@ -121,7 +121,7 @@ function saveBoard() {
     items.push(data);
   });
   localStorage.setItem("visionBoardItems", JSON.stringify(items));
-  alert("Board saved!");
+  alert("Ploča je spremljena!");
 }
 
 // ======= Ucitaj Visual Board =======
@@ -149,3 +149,17 @@ clearBtn.addEventListener("click", () => {
     localStorage.removeItem("visionBoardItems");
   }
 });
+
+// Sadrzaj ploce za posalji mailom
+function sadrzajZaMail() {
+    let tekst = "Moje bilješke i citati:\n";
+    const elementi = document.querySelectorAll("#board .note, #board .quote");
+    if (elementi.length === 0) {
+        tekst += "  (ploča je prazna)\n";
+    }
+    elementi.forEach((el) => {
+        const sadrzaj = el.textContent.replace("📌", "").trim(); //da se pin ne pojavljuje u tekstu
+        tekst += "  - " + sadrzaj + "\n";
+    });
+    return tekst;
+}

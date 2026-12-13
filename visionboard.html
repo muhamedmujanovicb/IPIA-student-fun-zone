@@ -40,13 +40,17 @@
             <button id="addNoteBtn">+ Post It</button>
             <button id="addImageBtn">+ Slika</button>
             <button id="addQuoteBtn">+ Citat</button>
-            <button id="saveBtn">Snimi</button>
+            <button id="saveBtn">Spremi</button> <!--snima u local storage browsera a ne kao file-->
+            <button id="pdfBtn" data-element="board" data-naziv="Vision Board">Snimi kao PDF</button>
+            <button id="mailBtn" data-naziv="Vision Board">Pošalji mailom</button>
             <button id="clearBtn" class="sporedno">Očisti ploču</button>
         </div>
 
         <div id="board"></div>
     </article>
     <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+    <script src="js/lib/html2pdf.bundle.min.js"></script>
     <script src="js/visionboard.js"></script>
+    <script src="js/zajednicko.js"></script>
 </body>
 </html>
