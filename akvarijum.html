@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akvarijum - Kursevi IPI</title>
+    <link rel="stylesheet" href="css/izgled.css" type="text/css" />
+    <link rel="stylesheet" href="css/akvarijum.css" type="text/css" />
+    <link rel="icon" href="favicon.ico" />
+</head>
+<body>
+    <header>
+        <a href="index.html">
+            <img src="slike/logo-ipi.png" alt="Kursevi IPI">
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">O kursevima</a></li>
+                <li><a href="popis.html">Popis kurseva</a></li>
+                <li><a href="raspored.html">Raspored kurseva</a></li>
+                <li class="padajuci">
+                    <a href="StudentFunZone.html" class="aktivna">Student Fun Zone &#9662;</a>
+                    <ul class="podmeni">
+                        <li><a href="bingo.html">Bingo</a></li>
+                        <li><a href="kviz.html">Kviz</a></li>
+                        <li><a href="kanban.html">Kanban ploča</a></li>
+                        <li><a href="visionboard.html">Vision Board</a></li>
+                        <li><a href="whiteboard.html">Whiteboard</a></li>
+                        <li><a href="akvarijum.html" class="aktivna">Akvarijum</a></li>
+                    </ul>
+                </li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+    <article class="akvarijum">
+        <h2>Akvarijum</h2>
+        <p>Napravi svoj akvarijum! Dodaj ribe i dekoracije, razmjesti ih mišem i odaberi boju vode.</p>
+
+        <div class="paleta">
+            <span class="paleta-naslov">Ribe:</span>
+            <button class="dodaj" data-tip="tropska" title="Nemo">🐠</button>
+            <button class="dodaj" data-tip="riba" title="Dory">🐟</button>
+            <button class="dodaj" data-tip="napuhaca" title="Pufferfish">🐡</button>
+            <button class="dodaj" data-tip="ajkula" title="Shark">🦈</button>
+            <button class="dodaj" data-tip="hobotnica" title="Squid">🐙</button>
+            <button class="dodaj" data-tip="rak" title="Crab">🦀</button>
+        </div>
+
+        <div class="paleta">
+            <span class="paleta-naslov">Biljke i dekoracije:</span>
+            <button class="dodaj" data-tip="biljka" title="Plant">🌿</button>
+            <button class="dodaj" data-tip="klica" title="Small plant">🌱</button>
+            <button class="dodaj" data-tip="skoljka" title="Sea shell">🐚</button>
+            <button class="dodaj" data-tip="sidro" title="Anchor">⚓</button>
+            <button class="dodaj" data-tip="dvorac" title="Castle">🏰</button>
+        </div>
+
+        <div id="akvarij">
+            <div class="pijesak"></div>
+        </div>
+    </article>
+    <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+    <script src="js/akvarijum.js"></script>
+</body>
+</html>

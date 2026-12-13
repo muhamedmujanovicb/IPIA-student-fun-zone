@@ -1,0 +1,65 @@
+.paleta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.paleta-naslov {
+    width: 170px; /*da se redovi poravnaju*/
+    font-weight: 600;
+    color: var(--tamnoplava);
+}
+
+.paleta .dodaj {
+    padding: 4px 10px;
+    font-size: 26px;
+    line-height: 1.3;
+    background-color: var(--pozadina);
+    border: 2px solid var(--okvir);
+    border-radius: var(--zaobljenje);
+    transition: transform 0.15s, border-color 0.15s; /*animacija*/
+}
+
+    .paleta .dodaj:hover {
+        background-color: var(--crvena-svijetla);
+        border-color: var(--crvena);
+        transform: scale(1.1); /*da se na hover poveca malo*/
+    }
+
+#akvarij {
+    --voda: #3a9bd9;
+    position: relative; /*relativna pozicija akvarija da bi ono 40% bilo 40% akvarija ne cijele stranice*/
+    height: 520px;
+    overflow: hidden; /*da nista ne izlazi van akvarija*/
+    background-color: var(--voda); /*varijabla voda za boju vode u akvarijumu, moze se mijenjati u color pickeru*/
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.25)); /*semi transparentan gradient za dubinu vode*/
+    border: 6px solid var(--tamnoplava);
+    border-radius: var(--zaobljenje);
+    user-select: none; /*da dragging ne selektuje emoji*/
+}
+
+.pijesak {
+    position: absolute;
+    left: 0; /*da se rasiri na donjem dijelu akvarija maksimalno*/
+    right: 0;
+    bottom: 0;
+    height: 70px;
+    background-color: #e8c98f;
+    background-image: linear-gradient(to bottom, #f3dcae, #d6b072);
+    border-top-left-radius: 50% 20px; /*cosak oblika elipse da lijepo izgleda*/
+    border-top-right-radius: 50% 20px;
+}
+
+.element {
+    position: absolute; /*vidi position absolute u akvariju za ovaj dio*/
+    z-index: 2; /*kontrolise sta je naprijed*/
+    font-size: 48px;
+    line-height: 1;
+}
+
+    .element.dekoracija {
+        z-index: 1;
+        font-size: 56px;
+    }
