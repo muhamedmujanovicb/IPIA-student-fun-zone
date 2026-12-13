@@ -103,3 +103,48 @@ function omoguciPomjeranje(div, element) {
         div.addEventListener("pointerup", pusti);
     });
 }
+
+//Boja vode
+const bojaVode = document.getElementById("bojaVode");
+bojaVode.addEventListener("input", () => { //boja vode se mijenja stalno kako se mis krece po color pickeru da se boja mijenja live
+    akvarij.style.setProperty("--voda", bojaVode.value);
+});
+
+//Snimi kao PNG
+document.getElementById("pngBtn").addEventListener("click", () => {
+    html2canvas(akvarij).then(canvas => { //uradi screenshot akvarijuma kao kanvas i spasi ga
+        const link = document.createElement("a");
+        link.download = "Akvarijum.png"; //pravi nevidljivi link i browser ga sam klikne pa pokrene download
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    });
+});
+
+//Ocisti akvarijum
+document.getElementById("ocistiBtn").addEventListener("click", () => {
+    if (elementi.length === 0) { //ako je akvarijum prazan ne radi nista
+        return;
+    }
+    if (confirm("Da li želite očistiti cijeli akvarijum?")) { //browserov ok cancel dialog
+        elementi = [];
+        akvarij.querySelectorAll(".element").forEach(el => el.remove());
+    }
+});
+
+//Sadrzaj akvarijuma za "Posalji mailom"
+function sadrzajZaMail() {
+    if (elementi.length === 0) {
+        return "Moj akvarijum je još prazan.";
+    }
+
+    const brojac = {};
+    elementi.forEach(el => {
+        brojac[el.tip] = (brojac[el.tip] || 0) + 1; //broji tipove elemenata pa kaze koliko cega ima u mailu
+    });
+
+    let tekst = "U mom akvarijumu se nalazi:\n";
+    for (const tip in brojac) {
+        tekst += `  ${TIPOVI[tip].emoji} ${TIPOVI[tip].naziv} x ${brojac[tip]}\n`;
+    }
+    return tekst; //vraca tekst lijepo prikazan sa svim prebrojanim tipovima
+}

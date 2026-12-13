@@ -37,7 +37,8 @@
         <h2>Akvarijum</h2>
         <p>Napravi svoj akvarijum! Dodaj ribe i dekoracije, razmjesti ih mišem i odaberi boju vode.</p>
 
-        <div class="paleta"> <!--data tip na svkom od dugmadi da objasni sta je-->
+        <div class="paleta">
+            <!--data tip na svkom od dugmadi da objasni sta je-->
             <span class="paleta-naslov">Ribe:</span>
             <button class="dodaj" data-tip="tropska" title="Nemo">🐠</button>
             <button class="dodaj" data-tip="riba" title="Dory">🐟</button>
@@ -56,11 +57,23 @@
             <button class="dodaj" data-tip="dvorac" title="Castle">🏰</button>
         </div>
 
+        <div class="alatna-traka">
+            <label for="bojaVode">Boja vode:</label>
+            <input type="color" id="bojaVode" value="#3a9bd9"> <!--browserov color picker a value je pocetna voda-->
+            <button id="pngBtn">Snimi kao PNG</button>
+            <button id="pdfBtn" data-element="akvarij" data-naziv="Akvarijum">Snimi kao PDF</button>
+            <button id="mailBtn" data-naziv="Akvarijum">Pošalji mailom</button>
+            <button id="ocistiBtn" class="sporedno">Očisti akvarijum</button>
+        </div>
+
         <div id="akvarij">
             <div class="pijesak"></div>
         </div>
     </article>
     <footer>&copy; Internacionalna poslovno-informaciona akademija Tuzla</footer>
+    <script src="js/lib/html2canvas.min.js"></script>
+    <script src="js/lib/html2pdf.bundle.min.js"></script>
     <script src="js/akvarijum.js"></script>
+    <script src="js/zajednicko.js"></script>
 </body>
 </html>

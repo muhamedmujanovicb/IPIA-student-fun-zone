@@ -88,3 +88,8 @@
     .element:hover .obrisi {
         opacity: 1;
     }
+
+    .akvarijum label {
+    width: auto;
+    font-weight: 500;
+    }
