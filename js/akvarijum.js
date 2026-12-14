@@ -75,10 +75,9 @@ function omoguciPomjeranje(div, element) {
         div.setPointerCapture(e.pointerId); //popravlja problem sa trzanjem da riba ne pobjegne pri dragganju
         div.classList.add("vuce"); //ukljucuje dragging style
 
-        const okvir = akvarij.getBoundingClientRect(); //da top left corner ribe ne bjezi prema kursoru, popravlja offset
-        const pocetak = div.getBoundingClientRect();
-        const pomakX = e.clientX - pocetak.left;
-        const pomakY = e.clientY - pocetak.top;
+        const okvir = akvarij.getBoundingClientRect(); //promjenjen ovaj dio jer riba kad se u toku plivanja klikne pobjegne daleko od cursora
+        const pomakX = e.clientX - okvir.left - akvarij.clientLeft - div.offsetLeft;
+        const pomakY = e.clientY - okvir.top - akvarij.clientTop - div.offsetTop;
 
         function pomjeri(e) {
             let x = e.clientX - okvir.left - akvarij.clientLeft - pomakX;

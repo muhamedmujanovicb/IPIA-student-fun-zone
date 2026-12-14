@@ -93,3 +93,24 @@
     width: auto;
     font-weight: 500;
     }
+
+.element.riba {
+    animation: plivanje 8s ease-in-out infinite; 
+    /*jedan krug ribe koja pliva traje 8sec*/
+    /*ease in out je da okretanje ribe bude prirodnije*/
+    /*infinite ponavalja beskonacno*/
+    /*dodano samo na ribe da se dekoracije ne krecu*/
+}
+
+.element.vuce {
+    animation-play-state: paused; /*prekine plivanje kad se radi dragging*/
+}
+
+@keyframes plivanje { /*jedan krug u kojem riba pliva*/
+    0% {transform: translateX(0) scaleX(1);} /*emoji ribe je okrenut lijevo po defaultu pa ide prvo na lijevo*/
+    45% {transform: translateX(-60px) scaleX(1);}
+    50% {transform: translateX(-60px) scaleX(-1);} /*flipuje ribu horizontalno*/
+    95% {transform: translateX(0) scaleX(-1);}
+    100% {transform: translateX(0) scaleX(1);}
+    /*transform je da ne mijenja stvarnu poziciju ribe nego samo da IZGLEDA kao da ona pliva*/
+}
