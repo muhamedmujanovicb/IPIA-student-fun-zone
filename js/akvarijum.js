@@ -169,3 +169,11 @@ function ucitaj() {
 
 ucitaj();
 window.addEventListener("beforeunload", spremi); //da se spremi kad se stranica treba zatvoriti
+
+//Iznenadi me
+document.getElementById("iznenadiBtn").addEventListener("click", () => {
+    const tipovi = Object.keys(TIPOVI);
+    for (let i = 0; i < 10; i++) {
+        dodajElement(tipovi[Math.floor(Math.random() * tipovi.length)]); //iz vision board randoma
+    }
+});
