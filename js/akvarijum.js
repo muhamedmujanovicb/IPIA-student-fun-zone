@@ -147,3 +147,25 @@ function sadrzajZaMail() {
     }
     return tekst; //vraca tekst lijepo prikazan sa svim prebrojanim tipovima
 }
+
+//localStorage
+function spremi() {
+    localStorage.setItem("akvarijum", JSON.stringify({ elementi: elementi, voda: bojaVode.value })); //podaci u tekst
+}
+
+function ucitaj() {
+    const spremljeno = JSON.parse(localStorage.getItem("akvarijum")); //tekst u podatke
+    if (!spremljeno) { //fail fast check
+        return;
+    }
+
+    elementi = spremljeno.elementi; //pokupi elemente
+    elementi.forEach(nacrtajElement); //nacrta elemente
+    elementi.forEach(el => sljedeciId = Math.max(sljedeciId, el.id + 1)); //dodijeli id
+
+    bojaVode.value = spremljeno.voda;
+    akvarij.style.setProperty("--voda", spremljeno.voda);
+}
+
+ucitaj();
+window.addEventListener("beforeunload", spremi); //da se spremi kad se stranica treba zatvoriti
